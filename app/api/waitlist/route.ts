@@ -40,8 +40,8 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const roles = ['parent', 'driver', 'school'] as const
-  if (typeof data.role !== 'string' || !roles.includes(data.role as (typeof roles)[number])) {
+  const role = data.role
+  if (role !== 'parent' && role !== 'driver' && role !== 'school') {
     return NextResponse.json({ error: 'Please choose a valid role.' }, { status: 400 })
   }
 
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
   const school = typeof data.school === 'string' ? data.school.trim().slice(0, 100) : ''
 
   try {
-    await storageAdapter.insert({ whatsapp, estate, school, role: data.role })
+    await storageAdapter.insert({ whatsapp, estate, school, role })
     return NextResponse.json({ success: true })
   } catch (err: unknown) {
     if (err instanceof Error && err.message === 'DUPLICATE') {
