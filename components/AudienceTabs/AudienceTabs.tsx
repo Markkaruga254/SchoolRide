@@ -1,18 +1,19 @@
 'use client'
 
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { I18N, type Lang } from '@/lib/i18n'
+import { useLanguage } from '@/components/LanguageProvider'
+import type { WaitlistRole } from '@/lib/i18n'
 
 export default function AudienceTabs() {
+  const { t, setPreferredRole } = useLanguage()
   const [tab, setTab] = useState(0)
-  const [lang, setLang] = useState<Lang>('en')
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
-  const data = I18N[lang]
-  const panel = data.panels[tab]
+  const { tabs, panels } = t.audience
+  const panel = panels[tab]
 
   function handleTabKeyDown(e: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const count = data.tabs.length
+    const count = tabs.length
     let next = -1
     if (e.key === 'ArrowRight') next = (index + 1) % count
     else if (e.key === 'ArrowLeft') next = (index - 1 + count) % count
@@ -26,23 +27,34 @@ export default function AudienceTabs() {
     }
   }
 
-  return (
-    <section id="who" className="w pad text-center">
-      <span className="k-pill">
-        <span
-          aria-hidden="true"
-          className="inline-block h-1.5 w-1.5 rounded-full"
-          style={{ background: 'var(--teal)' }}
-        />
-        04 &middot; Built for everyone on the school run
-      </span>
-      <h2 className="mt-4 mb-7">One platform, three journeys.</h2>
+  function joinAsRole(role: WaitlistRole) {
+    setPreferredRole(role)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.getElementById('join')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
+  }
 
-      <div className="flex flex-wrap items-center justify-center gap-3">
+  return (
+    <section id="who" className="w pad">
+      <div className="mx-auto max-w-[760px] text-center">
+        <span className="k-pill">
+          <span
+            aria-hidden="true"
+            className="inline-block h-1.5 w-1.5 rounded-full"
+            style={{ background: 'var(--teal)' }}
+          />
+          {t.audience.kicker}
+        </span>
+        <h2 className="mt-4">{t.audience.heading}</h2>
+        <p className="mx-auto mt-3 mb-0 max-w-[560px] text-[17px] leading-relaxed" style={{ color: 'var(--mut)' }}>
+          {t.audience.subtitle}
+        </p>
+      </div>
+
+      <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <div
           id="tb"
           role="tablist"
-          aria-label="Audience"
+          aria-label={t.audience.tablistAria}
           className="inline-flex gap-1.5 rounded-full p-1.5"
           style={{
             background: 'var(--card)',
@@ -50,7 +62,7 @@ export default function AudienceTabs() {
             boxShadow: 'var(--card-shadow)',
           }}
         >
-          {data.tabs.map((name, i) => {
+          {tabs.map((name, i) => {
             const selected = i === tab
             return (
               <button
@@ -77,39 +89,6 @@ export default function AudienceTabs() {
             )
           })}
         </div>
-
-        <button
-          id="lg"
-          type="button"
-          aria-label="Toggle language between English and Swahili"
-          onClick={() => setLang((l) => (l === 'en' ? 'sw' : 'en'))}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-full border p-1.5 text-xs font-semibold transition-colors"
-          style={{
-            background: 'var(--card)',
-            borderColor: 'var(--line)',
-            boxShadow: 'var(--card-shadow)',
-            color: 'var(--ink)',
-          }}
-        >
-          <span
-            className="rounded-full px-3 py-1.5 transition-colors"
-            style={{
-              background: lang === 'en' ? 'var(--yel)' : 'transparent',
-              color: lang === 'en' ? '#0B2A3C' : 'var(--mut)',
-            }}
-          >
-            EN
-          </span>
-          <span
-            className="rounded-full px-3 py-1.5 transition-colors"
-            style={{
-              background: lang === 'sw' ? 'var(--yel)' : 'transparent',
-              color: lang === 'sw' ? '#0B2A3C' : 'var(--mut)',
-            }}
-          >
-            SW
-          </span>
-        </button>
       </div>
 
       <div
@@ -124,9 +103,21 @@ export default function AudienceTabs() {
         }}
       >
         <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-6" style={{ borderColor: 'var(--line)' }}>
-          <h3 className="text-[28px] sm:text-[32px]">{panel.heading}</h3>
-          <a href="#join" className="btn btn-pill-arrow text-sm">
-            <span>{lang === 'en' ? 'Join the waitlist' : 'Jiunge na orodha'}</span>
+          <div>
+            <h3 className="text-[28px] sm:text-[32px]">{panel.heading}</h3>
+            <p className="mt-2 mb-0 text-[15px] leading-relaxed" style={{ color: 'var(--mut)' }}>
+              {panel.summary}
+            </p>
+          </div>
+          <a
+            href="#join"
+            className="btn btn-pill-arrow text-sm"
+            onClick={(e) => {
+              e.preventDefault()
+              joinAsRole(panel.role)
+            }}
+          >
+            <span>{panel.ctaLabel}</span>
             <span className="btn-arrow-circle" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
                 <path
