@@ -2,10 +2,12 @@
 
 import { JOURNEY_STEPS } from '@/lib/journey'
 import { useActiveStep } from '@/hooks/useActiveStep'
+import { useLanguage } from '@/components/LanguageProvider'
 import PhoneScreen from './PhoneScreen'
 import StepCard from './StepCard'
 
 export default function Journey() {
+  const { t } = useLanguage()
   const active = useActiveStep('[data-step]')
   const progressPct =
     JOURNEY_STEPS.length > 1
@@ -29,13 +31,15 @@ export default function Journey() {
             className="inline-block h-1.5 w-1.5 rounded-full"
             style={{ background: 'var(--teal)' }}
           />
-          02 &middot; The journey
+          {t.journey.kicker}
         </span>
         <h2 className="mt-4">
-          How does one school day <em>unfold</em>?
+          {t.journey.headingBefore}
+          <em>{t.journey.headingEmphasis}</em>
+          {t.journey.headingAfter}
         </h2>
         <p className="mt-3 max-w-[540px] text-[17px] leading-relaxed" style={{ color: 'var(--mut)' }}>
-          Scroll to follow Amani&apos;s ride. The phone shows what a parent sees at each step.
+          {t.journey.subtitle}
         </p>
       </div>
 
@@ -62,7 +66,7 @@ export default function Journey() {
           {/* Step nav pills */}
           <div
             role="group"
-            aria-label="Jump to journey step"
+            aria-label={t.journey.jumpAria}
             className="phone-pills flex flex-wrap justify-center gap-1 rounded-2xl p-1.5"
             style={{
               background: 'var(--card)',
@@ -76,7 +80,7 @@ export default function Journey() {
                 <button
                   key={s.label}
                   type="button"
-                  aria-label={`Go to step ${i + 1}: ${s.heading}`}
+                  aria-label={`${t.journey.goToStep} ${i + 1}: ${s.heading}`}
                   aria-current={isSelected ? 'step' : undefined}
                   onClick={() => jumpToStep(i)}
                   className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-xl border-0 px-2.5 text-[11px] font-semibold transition-all duration-200"
