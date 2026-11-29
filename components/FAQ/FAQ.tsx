@@ -8,7 +8,7 @@ const FAQS = [
 export default function FAQ() {
   return (
     <section id="faq" className="w pad" style={{ maxWidth: 820 }}>
-      <span className="k">// 05 Questions</span>
+      <span className="k">{'// 05 Questions'}</span>
       <h2 style={{ margin: '10px 0 18px' }}>Good questions, straight answers.</h2>
       {FAQS.map(({ q, a, open }) => (
         <details key={q} open={open} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 18, padding: '18px 22px', marginTop: 12 }}>

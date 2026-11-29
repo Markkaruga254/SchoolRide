@@ -24,7 +24,7 @@ export default function Problem() {
 
   return (
     <section id="problem" className="w pad">
-      <span className="k">// 01 The problem</span>
+      <span className="k">{'// 01 The problem'}</span>
       <h2 style={{ marginTop: 10, maxWidth: 760 }}>
         Why is the school run still a <em>gamble</em>?
       </h2>

@@ -9,7 +9,7 @@ export default function Journey() {
 
   return (
     <section id="journey" className="w pad" style={{ paddingTop: 40 }}>
-      <span className="k">// 02 The journey</span>
+      <span className="k">{'// 02 The journey'}</span>
       <h2 style={{ marginTop: 10 }}>How does one school day <em>unfold</em>?</h2>
       <p style={{ color: 'var(--mut)', maxWidth: 560 }}>Scroll to follow Amani&apos;s ride. The phone shows what a parent sees at each step.</p>
 

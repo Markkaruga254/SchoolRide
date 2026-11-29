@@ -10,7 +10,7 @@ export default function AudienceTabs() {
 
   return (
     <section id="who" className="w pad" style={{ textAlign: 'center' }}>
-      <span className="k">// 04 Built for everyone on the school run</span>
+      <span className="k">{'// 04 Built for everyone on the school run'}</span>
       <h2 style={{ margin: '10px 0 28px' }}>One platform, three journeys.</h2>
 
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
