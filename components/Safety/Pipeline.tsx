@@ -16,106 +16,132 @@ export default function Pipeline() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const io = new IntersectionObserver(
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) {
+      el.classList.add('is-visible')
+      return
+    }
+
+    const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return
-        io.disconnect()
-        el.classList.add('go')
-        ;[...el.children].forEach((child, i) => {
-          setTimeout(() => child.classList.add('on'), reduced ? 0 : i * 500)
-        })
+        el.classList.add('is-visible')
+        observer.disconnect()
       },
-      { threshold: 0.25 },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
     )
-    io.observe(el)
-    return () => io.disconnect()
+
+    observer.observe(el)
+    return () => observer.disconnect()
   }, [])
 
   return (
     <>
       <div
         ref={ref}
-        id="pl"
-        className="relative flex flex-col gap-5 sm:flex-row sm:justify-between sm:gap-2"
+        className="safety-pipeline relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between sm:gap-3"
+        aria-label="Driver and rider verification stages"
       >
-        {STAGES.map((stage, i) => (
+        {STAGES.map((stage, index) => (
           <div
             key={stage}
-            className="stage-item relative z-[1] flex items-center gap-3.5 text-left text-sm font-medium sm:flex-1 sm:flex-col sm:items-center sm:gap-0 sm:text-center"
+            className="safety-stage relative z-[1] flex items-center gap-4 text-left sm:flex-1 sm:flex-col sm:gap-0 sm:text-center"
           >
             <span
-              className="stage-dot flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-semibold transition-all duration-400 sm:mx-auto sm:mb-3"
-              style={{
-                background: '#16384c',
-                border: '2px solid #3B5A6E',
-                color: '#F6EEE2',
-              }}
+              aria-hidden="true"
+              className="safety-stage-dot flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-sm font-bold sm:mb-4 sm:h-[52px] sm:w-[52px]"
             >
-              {i === STAGES.length - 1 ? '✓' : i + 1}
+              {index === STAGES.length - 1 ? '✓' : String(index + 1).padStart(2, '0')}
             </span>
-            <span className="leading-snug opacity-90">{stage}</span>
+            <span className="safety-stage-label text-sm font-medium leading-snug text-white/75 sm:max-w-[150px] sm:text-[13px]">
+              {stage}
+            </span>
           </div>
         ))}
       </div>
 
       <style>{`
-        #pl::before,
-        #pl::after {
+        .safety-pipeline::before,
+        .safety-pipeline::after {
           content: "";
           position: absolute;
-          border-radius: 3px;
+          z-index: 0;
+          border-radius: 999px;
         }
 
-        /* Desktop horizontal progress line */
+        .safety-pipeline::before {
+          background: rgba(255,255,255,.15);
+        }
+        .safety-pipeline::after {
+          background: var(--yel);
+          box-shadow: 0 0 14px rgba(255,201,60,.35);
+          transition: width 2.4s cubic-bezier(.2,.7,.2,1), height 2.4s cubic-bezier(.2,.7,.2,1);
+        }
+
         @media (min-width: 640px) {
-          #pl::before,
-          #pl::after {
-            top: 21px;
+          .safety-pipeline::before,
+          .safety-pipeline::after {
+            top: 25px;
             left: 8%;
-            height: 3px;
+            height: 2px;
           }
-          #pl::before {
-            right: 8%;
-            background: #3B5A6E;
-          }
-          #pl::after {
-            width: 0;
-            background: var(--yel);
-            transition: width 2.4s ease;
-          }
-          #pl.go::after {
-            width: 84%;
-          }
+          .safety-pipeline::before { right: 8%; }
+          .safety-pipeline::after { width: 0; }
+          .safety-pipeline.is-visible::after { width: 84%; }
         }
 
-        /* Mobile vertical progress line */
         @media (max-width: 639px) {
-          #pl::before,
-          #pl::after {
-            left: 21px;
-            top: 22px;
-            width: 3px;
+          .safety-pipeline::before,
+          .safety-pipeline::after {
+            top: 24px;
+            left: 23px;
+            width: 2px;
           }
-          #pl::before {
-            bottom: 22px;
-            background: #3B5A6E;
-          }
-          #pl::after {
-            height: 0;
-            background: var(--yel);
-            transition: height 2.4s ease;
-          }
-          #pl.go::after {
-            height: calc(100% - 44px);
-          }
+          .safety-pipeline::before { bottom: 24px; }
+          .safety-pipeline::after { height: 0; }
+          .safety-pipeline.is-visible::after { height: calc(100% - 48px); }
         }
 
-        #pl .on .stage-dot {
-          background: var(--yel) !important;
-          border-color: var(--yel) !important;
-          color: #0B2A3C !important;
-          box-shadow: 0 0 0 6px rgba(255, 201, 60, 0.16);
+        .safety-stage-dot {
+          color: rgba(255,255,255,.88);
+          background: #16384c;
+          border: 1px solid rgba(255,255,255,.24);
+          box-shadow: 0 0 0 5px rgba(11,42,60,.35);
+          transition: color .35s ease, background .35s ease, border-color .35s ease, box-shadow .35s ease, transform .35s ease;
+        }
+        .safety-stage-label {
+          transition: color .35s ease, opacity .35s ease;
+        }
+        .safety-pipeline.is-visible .safety-stage:nth-child(1) .safety-stage-dot { transition-delay: 0ms; }
+        .safety-pipeline.is-visible .safety-stage:nth-child(2) .safety-stage-dot { transition-delay: 450ms; }
+        .safety-pipeline.is-visible .safety-stage:nth-child(3) .safety-stage-dot { transition-delay: 900ms; }
+        .safety-pipeline.is-visible .safety-stage:nth-child(4) .safety-stage-dot { transition-delay: 1350ms; }
+        .safety-pipeline.is-visible .safety-stage:nth-child(5) .safety-stage-dot { transition-delay: 1800ms; }
+
+        .safety-pipeline.is-visible .safety-stage-dot {
+          color: #0B2A3C;
+          background: var(--yel);
+          border-color: var(--yel);
+          box-shadow: 0 0 0 6px rgba(255,201,60,.13), 0 0 22px rgba(255,201,60,.12);
+          transform: translateY(-2px);
+        }
+        .safety-pipeline.is-visible .safety-stage-label {
+          color: #fff;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .safety-pipeline::after { display: none; }
+          .safety-stage-dot, .safety-stage-label {
+            transition: none !important;
+          }
+          .safety-stage-dot {
+            color: #0B2A3C !important;
+            background: var(--yel) !important;
+            border-color: var(--yel) !important;
+            transform: none !important;
+          }
+          .safety-stage-label { color: #fff !important; }
         }
       `}</style>
     </>
