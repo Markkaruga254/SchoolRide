@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════
+   DESIGN TOKENS  (source of truth)
+   Values from AGENTS.md §7
+   ═══════════════════════════════════ */
+:root {
+  --bg:   #FFF8F0;
+  --ink:  #0B2A3C;
+  --card: #FFFFFF;
+  --mut:  #46606E;
+  --line: #EADCC9;
+  --teal: #0F5C6E;
+  --on:   #FFFFFF;
+  --yel:  #FFC93C;
+  --nv:   #0B2A3C;
+  --nt:   #FFFFFF;
+  --s1: #FFD9B8;
+  --s2: #FFEBD6;
+  --s3: #BFE3E6;
+  --pg: 0;
+  --hp: 0;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:   #0C1A23;
+    --ink:  #F6EEE2;
+    --card: #13262F;
+    --mut:  #A9BAC4;
+    --line: #25404C;
+    --teal: #5CC2D3;
+    --on:   #06222B;
+    --s1:   #3A3050;
+    --s2:   #2E3550;
+    --s3:   #16394A;
+    --nv:   #081720;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg:   #0C1A23;
+  --ink:  #F6EEE2;
+  --card: #13262F;
+  --mut:  #A9BAC4;
+  --line: #25404C;
+  --teal: #5CC2D3;
+  --on:   #06222B;
+  --s1:   #3A3050;
+  --s2:   #2E3550;
+  --s3:   #16394A;
+  --nv:   #081720;
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════
+   BASE
+   ═══════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(90px + env(safe-area-inset-top, 0px));
+}
+
+body {
+  margin: 0;
+  font: 16px/1.55 var(--font-inter, system-ui, sans-serif);
+  background: var(--bg);
+  color: var(--ink);
+  padding-top:    env(safe-area-inset-top,    0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--card);
+  z-index: 60;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-fraunces, Georgia, serif);
+  font-weight: 600;
+  line-height: 1.08;
+  margin: 0;
+}
+
+h2 { font-size: clamp(30px, 4.4vw, 48px); }
+h2 em, h1 em { color: var(--teal); font-style: italic; }
+
+a { color: inherit; }
+
+/* ═══════════════════════════════════
+   SHARED DESIGN-SYSTEM CLASSES
+   ═══════════════════════════════════ */
+
+.k {
+  font: 600 12px var(--font-inter, sans-serif);
+  letter-spacing: .1em;
+  color: var(--teal);
+  text-transform: uppercase;
+}
+
+.w { max-width: 1180px; margin: auto; padding: 0 24px; }
+.pad { padding: 96px 24px; }
+
+.btn {
+  background: var(--teal);
+  color: var(--on);
+  border: 0;
+  border-radius: 999px;
+  padding: 0 24px;
+  min-height: 48px;
+  font: 600 15px var(--font-inter, sans-serif);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: transform .15s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn.y { background: var(--yel); color: #0B2A3C; }
+
+.nvb { background: var(--nv); color: var(--nt); }
+.nvb h2 { color: var(--nt); }
+.nvb .k  { color: var(--yel); }
+
+/* ═══════════════════════════════════
+   REVEAL ANIMATION
+   Only applied by JS; no-JS sees content
+   immediately (no .js class on <html>).
+   ═══════════════════════════════════ */
+html.js .rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1);
+}
+html.js .rv.in { opacity: 1; transform: none; }
+
+/* ═══════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: .01ms !important;
+  }
+  html { scroll-behavior: auto; }
+  html.js .rv { opacity: 1; transform: none; }
+}
