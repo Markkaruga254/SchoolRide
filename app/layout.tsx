@@ -18,11 +18,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: 'SchoolRide – Safer school runs in Mombasa',
   description:
-    'Verified drivers, live trip updates and simple booking for Mombasa families. Join the SchoolRide waitlist today.',
+    'Verified boda riders and school vans, live trip updates and simple booking for Mombasa families. Join the SchoolRide waitlist today.',
   openGraph: {
     title: 'SchoolRide – Safer school runs in Mombasa',
     description:
-      'Verified drivers, live trip updates and simple booking for Mombasa families.',
+      'Verified boda riders and school vans, live trip updates and simple booking for Mombasa families.',
     type: 'website',
     locale: 'en_KE',
   },

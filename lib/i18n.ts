@@ -17,15 +17,15 @@ export const I18N: Record<Lang, I18nData> = {
       {
         heading: 'For parents',
         items: [
-          'Book in minutes and set up recurring school runs once',
-          "See each driver's verification before you book",
+          'Book in minutes and set up recurring school runs on boda bodas, vans or school cars',
+          "See each driver or rider's verification before you book",
           'Get pickup and drop-off alerts on your phone',
         ],
       },
       {
-        heading: 'For drivers',
+        heading: 'For drivers & boda riders',
         items: [
-          'Get steady, recurring routes',
+          'Get steady, recurring school routes',
           'Complete verification once',
           'Track your bookings and earnings',
         ],
@@ -33,9 +33,9 @@ export const I18N: Record<Lang, I18nData> = {
       {
         heading: 'For schools',
         items: [
-          'Partner with verified drivers',
+          'Partner with verified drivers and boda riders',
           'Know who serves your students',
-          'Work with fleet operators and vehicle owners',
+          'Work with riders, fleet operators and vehicle owners',
         ],
       },
     ],
@@ -46,13 +46,13 @@ export const I18N: Record<Lang, I18nData> = {
       {
         heading: 'Kwa wazazi',
         items: [
-          'Weka nafasi kwa dakika chache na upange safari za kila siku',
-          'Ona uhakiki wa kila dereva kabla ya kuweka nafasi',
+          'Weka nafasi kwa dakika chache na upange safari za kila siku kwa bodaboda au magari ya shule',
+          'Ona uhakiki wa kila dereva au mwendeshaji kabla ya kuweka nafasi',
           'Pata arifa za kupanda na kushuka kwenye simu yako',
         ],
       },
       {
-        heading: 'Kwa madereva',
+        heading: 'Kwa madereva na waendeshaji',
         items: [
           'Pata njia za kila siku zinazorudiwa',
           'Kamilisha uhakiki mara moja',
@@ -62,9 +62,9 @@ export const I18N: Record<Lang, I18nData> = {
       {
         heading: 'Kwa shule',
         items: [
-          'Shirikiana na madereva waliohakikiwa',
+          'Shirikiana na madereva na waendeshaji waliohakikiwa',
           'Jua nani anahudumia wanafunzi wako',
-          'Fanya kazi na wamiliki wa magari',
+          'Fanya kazi na waendeshaji na wamiliki wa magari',
         ],
       },
     ],

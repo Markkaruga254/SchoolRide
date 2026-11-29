@@ -18,6 +18,26 @@
   --s1: #FFD9B8;
   --s2: #FFEBD6;
   --s3: #BFE3E6;
+
+  /* Atmospheric glass & elevation tokens */
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(11, 42, 60, 0.1);
+  --glass-shadow: 0 10px 34px rgba(11, 42, 60, 0.12);
+  --hero-card-bg: rgba(11, 42, 60, 0.56);
+  --hero-card-border: rgba(255, 255, 255, 0.24);
+  --hero-card-ink: #FFF8F0;
+  --hero-scrim-top: rgba(255, 248, 240, 0.94);
+  --hero-scrim-mid: rgba(255, 248, 240, 0.78);
+  --hero-scrim-fade: rgba(255, 248, 240, 0.18);
+  --hero-scrim-bottom: rgba(11, 42, 60, 0.58);
+  --card-shadow: 0 4px 24px rgba(11, 42, 60, 0.05), 0 1px 2px rgba(11, 42, 60, 0.04);
+  --card-shadow-hover: 0 18px 42px rgba(11, 42, 60, 0.11);
+  --tint-teal: rgba(15, 92, 110, 0.1);
+  --tint-yel: rgba(255, 201, 60, 0.24);
+  --dark-card: rgba(255, 255, 255, 0.04);
+  --dark-line: rgba(255, 255, 255, 0.14);
+
   --pg: 0;
   --hp: 0;
   color-scheme: light;
@@ -32,10 +52,29 @@
     --line: #25404C;
     --teal: #5CC2D3;
     --on:   #06222B;
-    --s1:   #3A3050;
-    --s2:   #2E3550;
-    --s3:   #16394A;
+    --s1:   #172838;
+    --s2:   #283149;
+    --s3:   #153C4E;
     --nv:   #081720;
+
+    --glass-bg: rgba(19, 38, 47, 0.78);
+    --glass-bg-strong: rgba(19, 38, 47, 0.92);
+    --glass-border: rgba(246, 238, 226, 0.14);
+    --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+    --hero-card-bg: rgba(8, 23, 32, 0.68);
+    --hero-card-border: rgba(246, 238, 226, 0.18);
+    --hero-card-ink: #F6EEE2;
+    --hero-scrim-top: rgba(12, 26, 35, 0.9);
+    --hero-scrim-mid: rgba(12, 26, 35, 0.74);
+    --hero-scrim-fade: rgba(12, 26, 35, 0.35);
+    --hero-scrim-bottom: rgba(8, 23, 32, 0.78);
+    --card-shadow: 0 6px 26px rgba(0, 0, 0, 0.28);
+    --card-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.44);
+    --tint-teal: rgba(92, 194, 211, 0.14);
+    --tint-yel: rgba(255, 201, 60, 0.18);
+    --dark-card: rgba(255, 255, 255, 0.04);
+    --dark-line: rgba(255, 255, 255, 0.14);
+
     color-scheme: dark;
   }
 }
@@ -48,10 +87,29 @@
   --line: #25404C;
   --teal: #5CC2D3;
   --on:   #06222B;
-  --s1:   #3A3050;
-  --s2:   #2E3550;
-  --s3:   #16394A;
+  --s1:   #172838;
+  --s2:   #283149;
+  --s3:   #153C4E;
   --nv:   #081720;
+
+  --glass-bg: rgba(19, 38, 47, 0.78);
+  --glass-bg-strong: rgba(19, 38, 47, 0.92);
+  --glass-border: rgba(246, 238, 226, 0.14);
+  --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+  --hero-card-bg: rgba(8, 23, 32, 0.68);
+  --hero-card-border: rgba(246, 238, 226, 0.18);
+  --hero-card-ink: #F6EEE2;
+  --hero-scrim-top: rgba(12, 26, 35, 0.9);
+  --hero-scrim-mid: rgba(12, 26, 35, 0.74);
+  --hero-scrim-fade: rgba(12, 26, 35, 0.35);
+  --hero-scrim-bottom: rgba(8, 23, 32, 0.78);
+  --card-shadow: 0 6px 26px rgba(0, 0, 0, 0.28);
+  --card-shadow-hover: 0 18px 42px rgba(0, 0, 0, 0.44);
+  --tint-teal: rgba(92, 194, 211, 0.14);
+  --tint-yel: rgba(255, 201, 60, 0.18);
+  --dark-card: rgba(255, 255, 255, 0.04);
+  --dark-line: rgba(255, 255, 255, 0.14);
+
   color-scheme: dark;
 }
 
@@ -62,7 +120,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(90px + env(safe-area-inset-top, 0px));
+  scroll-padding-top: calc(96px + env(safe-area-inset-top, 0px));
 }
 
 body {
@@ -72,6 +130,7 @@ body {
   color: var(--ink);
   padding-top:    env(safe-area-inset-top,    0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
 }
 
 body::before {
@@ -86,7 +145,8 @@ body::before {
 h1, h2, h3 {
   font-family: var(--font-fraunces, Georgia, serif);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -94,6 +154,17 @@ h2 { font-size: clamp(30px, 4.4vw, 48px); }
 h2 em, h1 em { color: var(--teal); font-style: italic; }
 
 a { color: inherit; }
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--mut);
+  opacity: 0.85;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yel);
+  outline-offset: 2px;
+}
 
 /* ═══════════════════════════════════
    SHARED DESIGN-SYSTEM CLASSES
@@ -106,6 +177,38 @@ a { color: inherit; }
   text-transform: uppercase;
 }
 
+.k-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font: 600 12px var(--font-inter, sans-serif);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+.nvb .k-pill {
+  color: var(--yel);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--dark-line);
+  box-shadow: none;
+}
+
+.faq-item summary {
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(45deg);
+}
+
 .w { max-width: 1180px; margin: auto; padding: 0 24px; }
 .pad { padding: 96px 24px; }
 
@@ -114,21 +217,50 @@ a { color: inherit; }
   color: var(--on);
   border: 0;
   border-radius: 999px;
-  padding: 0 24px;
-  min-height: 48px;
+  padding: 0 22px;
+  min-height: 46px;
   font: 600 15px var(--font-inter, sans-serif);
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  transition: transform .15s;
+  gap: 10px;
+  white-space: nowrap;
+  transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s ease, background .18s ease;
 }
-.btn:hover { transform: translateY(-2px); }
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(11, 42, 60, 0.18);
+}
+.btn:active { transform: translateY(0); }
 .btn.y { background: var(--yel); color: #0B2A3C; }
+
+.btn-pill-arrow {
+  padding: 6px 6px 6px 20px;
+}
+.btn-arrow-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yel);
+  color: #0B2A3C;
+  flex-shrink: 0;
+  transition: transform .2s ease;
+}
+.btn:hover .btn-arrow-circle {
+  transform: translateX(2px);
+}
 
 .nvb { background: var(--nv); color: var(--nt); }
 .nvb h2 { color: var(--nt); }
 .nvb .k  { color: var(--yel); }
+
+@media (max-width: 860px) {
+  .pad { padding: 72px 20px; }
+}
 
 /* ═══════════════════════════════════
    REVEAL ANIMATION
